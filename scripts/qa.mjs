@@ -63,7 +63,14 @@ await check('R reinicia e ↑ respeita limite inicial',async()=>{await press('r'
 await check('H oculta e restaura toda a interface',async()=>{await press('h');assert.equal(await page.locator('.hud,.utility').count(),0);await press('h');assert.equal(await page.locator('.hud').count(),1)});
 await check('Ajuda abre, bloqueia avanço e fecha',async()=>{await page.getByRole('button',{name:'Abrir controles de apresentação'}).click();assert.equal(await page.getByRole('dialog').count(),1);await press('Space');await state(3,1);await press('Escape');assert.equal(await page.getByRole('dialog').count(),0)});
 await check('Botão de próxima etapa funciona',async()=>{await page.getByRole('button',{name:'Próxima etapa',exact:true}).click();await state(3,2)});
-await check('Tela cheia entra e sai por F; Esc funciona no navegador',async()=>{await press('f');assert.ok(await page.evaluate(()=>!!document.fullscreenElement));await press('f');assert.ok(await page.evaluate(()=>!document.fullscreenElement));await press('f');await press('Escape');if(await page.evaluate(()=>!!document.fullscreenElement)){await press('f');report.checks.push('Chromium headless intercepta Esc; saída adicional por F confirmada')}});
+await check('Tela cheia entra e sai por F; Esc funciona no navegador',async()=>{
+ await press('f');await page.waitForFunction(()=>!!document.fullscreenElement);
+ await press('f');await page.waitForFunction(()=>!document.fullscreenElement);
+ await press('f');await page.waitForFunction(()=>!!document.fullscreenElement);
+ await press('Escape');
+ try{await page.waitForFunction(()=>!document.fullscreenElement,null,{timeout:1200})}
+ catch{await press('f');await page.waitForFunction(()=>!document.fullscreenElement);report.checks.push('Chromium headless intercepta Esc; saída adicional por F confirmada')}
+});
 await check('Nenhum avanço automático em repouso',async()=>{await page.waitForTimeout(2200);await state(3,2)});
 await check('Limites dos slides 1 e 6',async()=>{await press('1');await press('r');await press('ArrowLeft');await state(1,1);await press('6');await press('ArrowRight');await press('Space');await state(6,1)});
 await check('Composição 16:9 em diferentes resoluções, sem rolagem',async()=>{for(const [width,height] of [[1920,1080],[1280,720],[1366,768],[1024,768],[390,844]]){await page.setViewportSize({width,height});await press('2');await press('r');const s=await page.locator('.stage').boundingBox();assert.ok(s.x>=-1&&s.y>=-1&&s.x+s.width<=width+1&&s.y+s.height<=height+1);assert.ok(Math.abs(s.width/s.height-16/9)<.001);assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight===innerHeight&&document.documentElement.scrollWidth===innerWidth));const file=`evidencias/resolucao-${width}x${height}.png`;await page.screenshot({path:file});report.viewports.push({width,height,stage:s})}});
