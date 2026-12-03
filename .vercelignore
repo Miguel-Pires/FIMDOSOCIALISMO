@@ -1,0 +1,14 @@
+.git
+.agents
+.playwright-mcp
+node_modules
+runtime
+dist
+trabalho
+referencias
+evidencias
+licencas
+docs
+*.pdf
+*.zip
+*.tsbuildinfo
