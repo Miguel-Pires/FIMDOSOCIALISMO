@@ -1,6 +1,8 @@
-﻿# Fim do Socialismo
+# Fim do Socialismo
 
 **Um documentário histórico interativo, apresentado ao vivo no navegador.**
+
+### [Abrir a apresentação → fimdosocialismo.vercel.app](https://fimdosocialismo.vercel.app)
 
 Seis cenas cinematográficas sobre o colapso do socialismo real segundo Eric Hobsbawm. Fotografias de arquivo, colagens editoriais, tipografia em movimento e mapas vetoriais acompanham a fala dos quatro integrantes. O apresentador controla cada avanço.
 

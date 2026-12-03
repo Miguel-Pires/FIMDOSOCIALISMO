@@ -12,6 +12,7 @@ Data: 3 de dezembro de 2026. Ambiente: Windows, Node 22.22.2, React 19, Vite 7, 
 - Todos os momentos capturados em 1920 × 1080. Há também capturas via Playwright MCP em 1600 × 900 e estados intermediários de tipografia e passagem de papel.
 - APRESENTAR.bat executado com sucesso. O Node portátil inicia ou reutiliza o servidor local e abre o navegador.
 - Pacote **Fim-do-Socialismo-PRONTO.zip** criado, extraído e testado em uma pasta independente: o executável portátil iniciou o servidor na porta 4174, servindo o build e a configuração dos nomes sem acessar node_modules.
+- Publicação de produção na Vercel: **https://fimdosocialismo.vercel.app**. Resposta HTTP 200 e carregamento no Playwright, com os quatro integrantes configurados. Repositório GitHub conectado à Vercel para publicação a partir de commits.
 
 ## Controles e estados conferidos
 
